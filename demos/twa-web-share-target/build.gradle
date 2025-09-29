@@ -1,0 +1,36 @@
+
+
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace "com.google.androidbrowserhelper.webshare"
+
+    defaultConfig {
+        applicationId "com.google.androidbrowserhelper.webshare"
+        minSdkVersion 26
+        compileSdk 36
+        targetSdkVersion 31
+        versionCode 1
+        versionName "1.0"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled true
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_1_8
+        targetCompatibility = JavaVersion.VERSION_1_8
+    }
+}
+
+dependencies {
+    implementation fileTree(dir: 'libs', include: ['*.jar'])
+    implementation project(path: ':androidbrowserhelper')
+
+    implementation libs.androidx.browser
+}

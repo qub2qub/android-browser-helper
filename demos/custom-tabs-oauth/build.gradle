@@ -1,0 +1,35 @@
+
+
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace "com.google.androidbrowserhelper.demos.customtabsoauth"
+
+    defaultConfig {
+        applicationId "com.google.androidbrowserhelper.demos.customtabsoauth"
+        minSdkVersion 23
+        compileSdk 36
+        targetSdkVersion 31
+        versionCode 1
+        versionName "1.0"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+}
+
+dependencies {
+    implementation fileTree(dir: "libs", include: ["*.jar"])
+    implementation libs.androidx.browser
+    implementation(platform(libs.kotlin.bom))
+}

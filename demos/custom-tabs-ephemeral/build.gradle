@@ -1,0 +1,40 @@
+
+
+
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace 'com.google.androidbrowserhelper.demos.customtabsephemeral'
+    defaultConfig {
+        applicationId "com.google.androidbrowserhelper.demos.customtabsephemeral"
+        minSdkVersion 26
+        compileSdk 36
+        targetSdkVersion 35
+        versionCode 1
+        versionName "1.0"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+        }
+    }
+
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+
+dependencies {
+    implementation project(path: ':androidbrowserhelper')
+    implementation fileTree(dir: "libs", include: ["*.jar"])
+    implementation libs.androidx.appcompat
+    implementation libs.androidx.activity
+    implementation libs.androidx.browser
+    implementation libs.material
+    implementation libs.androidx.annotation
+    implementation libs.androidx.constraintlayout
+}

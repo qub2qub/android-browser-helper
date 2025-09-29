@@ -1,0 +1,39 @@
+
+
+plugins {
+    id 'com.android.application'
+}
+
+// Switch these around for a build to upload to the Play Store.
+def appId = "com.google.androidbrowserhelper.demos.playbilling"
+// def appId = "dev.conn.drink"
+
+android {
+    namespace "com.google.androidbrowserhelper.demos.playbilling"
+
+    defaultConfig {
+        applicationId appId
+        minSdkVersion 23
+        compileSdk 36
+        targetSdkVersion 31
+        versionCode 13
+        versionName "13.0"
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+    }
+    compileOptions {
+        sourceCompatibility = JavaVersion.VERSION_1_8
+        targetCompatibility = JavaVersion.VERSION_1_8
+    }
+}
+
+dependencies {
+    api libs.androidx.browser
+    implementation(platform(libs.kotlin.bom))
+    debugImplementation project(path: ':androidbrowserhelper')
+    debugImplementation project(path: ':playbilling')
+
+    releaseImplementation 'com.google.androidbrowserhelper:androidbrowserhelper:2.2.2'
+    releaseImplementation 'com.google.androidbrowserhelper:billing:1.0.0-alpha08'
+
+    implementation fileTree(dir: 'libs', include: ['*.jar'])
+}

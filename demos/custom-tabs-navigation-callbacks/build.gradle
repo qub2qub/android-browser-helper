@@ -1,0 +1,39 @@
+
+
+plugins {
+    id 'com.android.application'
+}
+
+android {
+    namespace "com.google.androidbrowserhelper.demos.customtabssession"
+
+    defaultConfig {
+        applicationId "com.google.androidbrowserhelper.demos.customtabsnavigationcallbacks"
+        minSdkVersion 25
+        compileSdk 36
+        targetSdkVersion 31
+        versionCode 1
+        versionName "1.0"
+
+        testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
+    }
+
+    buildTypes {
+        release {
+            minifyEnabled false
+            proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'), 'proguard-rules.pro'
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_1_8
+        targetCompatibility JavaVersion.VERSION_1_8
+    }
+}
+
+dependencies {
+    implementation fileTree(dir: "libs", include: ["*.jar"])
+    implementation libs.androidx.constraintlayout
+    implementation libs.androidx.browser
+    implementation(platform(libs.kotlin.bom))
+}
+
